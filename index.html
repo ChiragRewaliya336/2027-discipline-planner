@@ -1,0 +1,182 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#24356b"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Chirag’s 2027: Discipline</title>
+<meta name="claude:search" content="A 2027 life planner with a mountain scene, daily habits, to-dos, moods, journal, goals, calendar, health, money, content ideas, vision board and a year tracker like a contribution graph.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#24356b;--c2:#0f8f86;--ink:#1c2748;--card:#ffffffb8;--line:#1c274822;--base:#eef4fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8eefc;--card:#1b2440cc;--line:#ffffff22;--base:#0e1428;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#e8eefc;--card:#1b2440cc;--line:#ffffff22;--base:#0e1428;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 28%,var(--base)),var(--base) 45%,color-mix(in srgb,var(--c2) 32%,var(--base))) fixed var(--base)}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 8px;line-height:1.15}
+h1{font-size:clamp(30px,6vw,52px)}
+#app{display:flex;gap:16px;padding:14px;max-width:1150px;margin:auto}
+nav,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px)}
+nav{width:200px;flex:none;padding:14px;align-self:flex-start;position:sticky;top:calc(14px + env(safe-area-inset-top,0px))}
+nav button{display:block;width:100%;text-align:left}
+main{flex:1;min-width:0}
+.card{padding:16px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--card)}
+button{cursor:pointer}nav button{border:0;background:none;margin:2px 0}
+button.on{background:var(--c1);color:#fff}
+:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--c2);flex:none}
+input,select{max-width:100%;min-width:0}.goals{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.goals input[type=text]{width:100%}.goals label{flex-wrap:nowrap}
+textarea{width:100%;min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.grow{flex:1;min-width:130px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.scene{position:relative;border-radius:24px;overflow:hidden;margin-bottom:14px;color:#1c2748}
+.scene svg{display:block;width:100%;height:320px}
+.hello{position:absolute;top:16px;left:18px;right:12px}
+.pill{background:#ffffffc9;border-radius:30px;padding:5px 12px;font-weight:700;font-size:13px;color:#1c2748}
+.hab{border-radius:20px;padding:14px;color:#14213d;background:linear-gradient(160deg,hsl(var(--h) 80% 86%),hsl(var(--h) 65% 70%))}
+.hab input[type=text]{width:100%;background:#fff9;color:#14213d}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.big{font-size:64px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal button{min-height:62px;padding:3px;text-align:left;vertical-align:top;overflow:hidden;font-size:12px;display:flex;flex-direction:column}
+.cal small{display:block;background:var(--c2);color:#fff;border-radius:5px;padding:0 3px;white-space:nowrap;overflow:hidden;margin-top:2px}
+.sq{width:13px;height:13px;padding:0;border:0;border-radius:3px;background:var(--line)}
+.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;gap:3px;overflow-x:auto;padding-bottom:6px}
+.some{background:#9be9a8}.all{background:#196c2e}
+.month{display:flex;gap:3px;align-items:center;margin:3px 0;flex-wrap:wrap}.month b{width:34px;font-size:12px}
+.month .sq{border-radius:50%;width:9px;height:9px}
+@media(max-width:720px){
+#app{display:block;padding:10px 10px 92px}
+nav{position:fixed;left:8px;right:8px;bottom:0;top:auto;width:auto;z-index:9;display:flex;gap:2px;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:var(--base);scrollbar-width:none}
+nav h2{display:none}nav button{flex:0 0 68px;width:68px;text-align:center;font-size:11px;line-height:1.3;padding:5px 2px;margin:0}nav button span{display:block;font-size:21px}
+input,select,textarea{font-size:16px}button{min-height:42px}
+.scene{background:var(--card);color:var(--ink)}.hello{position:static;padding:14px 14px 10px}.scene svg{height:190px}
+h1{font-size:32px}.card{padding:13px;border-radius:18px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.goals,.grid:has(textarea){grid-template-columns:1fr}
+.hab{padding:11px}.hab h3{font-size:15px}
+.cal{gap:2px}.cal button{min-height:52px;padding:2px;border-radius:8px}.cal b{font-size:11px}
+button.sq{min-height:0}.big{font-size:52px}}
+</style>
+<div id="app"><p>Loading your planner…</p></div>
+<script>
+const PAGES=['☀️ Today','📅 Calendar','💚 Health','⛰️ Goals','💰 Finances','🎬 Content','🖼️ Vision board','🟩 Year','🔁 Monthly reset','⚙️ Settings'];
+const MOODS=[['😄','Great','#f2b134'],['🙂','Good','#4cbf6b'],['😐','Okay','#7aa7d9'],['😔','Low','#8b7bd8'],['😤','Stressed','#e5675a']];
+const LISTS={health:['Health log',[['date','Date','date'],['water','Water (litres)','number'],['protein','Protein (g)','number'],['weight','Weight (kg)','number'],['gym','Workout note']]],
+money:['Finances',[['date','Date','date'],['what','What for'],['amount','Amount ₹','number'],['type','Type',['Spent','Income']]]],
+content:['Content ideas',[['idea','Idea or project'],['status','Status',['Idea','Making','Done']]]],
+vision:['Vision board',[['text','Something you want to see come true','area']]]};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=k=>new Date(k+'T12:00');
+const fmt=(k,o)=>date(k).toLocaleDateString('en-GB',o);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const main=()=>({name:'Chirag',word:'Discipline',c1:'#24356b',c2:'#0f8f86',scene:0,
+habits:[['🏋️','Go to gym'],['🤖','AI-ML'],['☕','DSA in Java'],['🛠️','Little project'],['💧','Water and protein']].map((h,i)=>({id:'h'+i,icon:h[0],t:h[1]})),
+goals:['AI-ML','DSA in Java','Body'].map((t,i)=>({id:'g'+i,t,p:0,done:false})),
+todos:[],health:[],money:[],content:[],vision:[],reset:{}});
+let S={main:{t:0,v:main()}},page=0,sel=ymd(new Date()),filter='All',edit=false,tod=null,rm=sel<'2027'?'2027-01':sel.slice(0,7),cm=rm;
+let col=null,dirty=new Set(),busy=false,timer,note='Saved on this device';
+const M=()=>S.main.v;
+function day(k,make){const m='m'+k.slice(0,7);if(!make)return S[m]?.v[k]||{h:{},plans:[]};S[m]??={t:0,v:{}};return S[m].v[k]??={h:{},plans:[]}}
+function save(key='main'){S[key].t=Date.now();dirty.add(key);try{localStorage.setItem('planner27',JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(flush,600)}
+async function flush(){if(!col||busy)return;busy=true;for(const k of [...dirty]){dirty.delete(k);try{await col.doc(k).set({t:S[k].t,json:JSON.stringify(S[k].v)});note='Saved and synced'}catch(e){dirty.add(k);note='Sync failed, saved on this device';break}}busy=false;const n=document.getElementById('note');if(n)n.textContent=note;if(dirty.size){clearTimeout(timer);timer=setTimeout(flush,5000)}}
+const doneCount=k=>M().habits.filter(h=>day(k).h[h.id]).length;
+function streak(test){let d=new Date(),n=0;if(!test(ymd(d)))d.setDate(d.getDate()-1);while(test(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+const btn=(a,label,v='',on)=>`<button data-a="${a}" data-v="${v}"${on?' class="on"':''}>${label}</button>`;
+const inp=(p,v,ph,type='text',cls='grow')=>`<input class="${cls}" type="${type}" data-p="${p}" value="${esc(v)}" placeholder="${ph}" aria-label="${ph}">`;
+const chk=(p,v,label)=>`<input type="checkbox" data-p="${p}" aria-label="${esc(label)}"${v?' checked':''}>`;
+const area=(p,v,ph)=>`<textarea data-p="${p}" placeholder="${ph}" aria-label="${ph}">${esc(v)}</textarea>`;
+function scene(frac){const now=new Date(),h=now.getHours(),t=tod??(h<11?0:h<16?1:h<19?2:3);
+const sky=[['#c9d8f5','#ffe0c2'],['#9fd0f5','#e8f7ff'],['#8f86c9','#ffb59a'],['#1b2556','#5563a0']][t];
+const [far,near]=[['#98a6d0','#5f9e78'],['#c7a27c','#d9b56c'],['#8fb3c9','#e8f1f7']][M().scene];
+const x=250+frac*140,y=245-frac*155;
+let trees='';for(let i=0;i<16;i++){const a=i*53+10,b=262+(i*37)%40;trees+=`<path d="M${a} ${b}l12-38 12 38z" fill="#2f6b5c"/>`}
+return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Climber on a mountain, higher with each habit done">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="800" height="320" fill="url(#s)"/>
+<circle cx="650" cy="70" r="28" fill="${t==3?'#eef':'#fff1b8'}"/>
+<path d="M0 270L150 120 260 230 390 70 540 240 660 140 800 250V320H0z" fill="${far}"/><path d="M390 70l-35 45 22-8 14 14 16-12 20 10z" fill="#fff"/>
+<path d="M0 250Q200 220 420 255T800 245V320H0z" fill="${near}"/>${trees}
+<path d="M250 245L320 205 290 180 365 135 390 90" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8"/><path d="M390 70V45l24 8-24 8" fill="#e5675a" stroke="#e5675a"/>
+<g transform="translate(${x} ${y})"><path d="M-8 22l5-14h6l5 14M0 10V-4" stroke="#1c2748" stroke-width="6" fill="none"/><circle cy="-12" r="10" fill="#f0c29b"/><path d="M-10-13q2-13 20-1-10-3-20 1z" fill="#1c2748"/></g></svg>`}
+const greet=h=>h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':'Good evening';
+setInterval(()=>{const e=document.getElementById('hi');if(e)e.textContent=greet(new Date().getHours())},30000);
+function habits(){const d=day(sel),list=M().habits;
+return `<section class="card"><h2>Habits</h2><div class="row">${['All','To do','Done'].map(f=>btn('filter',f,f,filter==f)).join('')}${btn('edit',edit?'Finish editing':'Edit','',edit)}</div><div class="grid">`+
+list.map((h,i)=>{const on=!!d.h[h.id];if(filter=='Done'&&!on||filter=='To do'&&on)return'';let dots='';for(let n=6;n>=0;n--){const x=date(sel);x.setDate(x.getDate()-n);dots+=day(ymd(x)).h[h.id]?'●':'○'}
+return `<div class="hab" style="--h:${[10,48,135,212,265,330,180][i%7]}"><div class="row"><span style="font-size:24px" class="grow">${esc(h.icon)}</span><input type="checkbox" data-h="${h.id}" aria-label="${esc(h.t)}"${on?' checked':''}></div>
+${edit?inp('main.habits.'+i+'.t',h.t,'Habit name')+btn('del','Delete','main.habits.'+i):`<h3>${esc(h.t)}</h3>`}<div class="row">🔥 ${streak(k=>day(k).h[h.id])} days <span>${dots}</span></div></div>`}).join('')+
+`</div>${edit?btn('add','Add habit','habits'):''}</section>`}
+function today(){const n=M().habits.length,done=doneCount(sel),now=new Date(),isNow=sel==ymd(now);
+let pts=0;for(const k in S)if(k!='main')for(const d in S[k].v)pts+=10*doneCount(d);
+const hi=greet(now.getHours());
+return `<div class="scene">${scene(n?done/n:0)}<div class="hello"><div>${fmt(sel,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${isNow?' | '+now.toTimeString().slice(0,5):''}</div>
+<h1><span id="hi">${hi}</span>,<br>${esc(M().name)}</h1><div>My word for 2027 is <b><i>${esc(M().word)}</i></b></div>
+<div class="row"><span class="pill">🔥 ${streak(k=>doneCount(k)>0)} day streak</span><span class="pill">🪙 ${pts} points, level ${1+Math.floor(pts/500)}</span><span class="pill">${done} of ${n} done</span></div></div></div>
+<div class="row">${['🌅','☀️','🌇','🌙'].map((e,i)=>btn('tod',e,i,tod===i)).join('')}${btn('scene','Change scene')}${isNow?'':btn('now','Back to today')}</div>${habits()}
+<section class="card"><h2>Focus timer</h2><div class="row"><span class="grow" id="tm" style="font:600 30px Fraunces,serif">${left()}</span>${btn('timer',end?'Reset':'Start 25 minutes')}</div></section>
+<section class="card"><h2>To-do list</h2>${M().todos.map((x,i)=>`<div class="row">${chk('main.todos.'+i+'.done',x.done,'Done')}${inp('main.todos.'+i+'.t',x.t,'Task')}${btn('del','✕','main.todos.'+i)}</div>`).join('')}
+<div class="row"><input id="new" class="grow" placeholder="New task" aria-label="New task">${btn('todo','Add task')}</div></section>
+<section class="card"><h2>Mood</h2><div class="row">${MOODS.map((m,i)=>btn('mood',m[0]+' '+m[1],i,day(sel).mood===i)).join('')}</div></section>
+<section class="card"><h2>Journal</h2>${area('day.j',day(sel).j,'How did the day go?')}</section>`}
+function calendar(){const [y,m]=cm.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate();
+let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(first);
+for(let i=1;i<=len;i++){const k=cm+'-'+String(i).padStart(2,'0');c+=`<button data-a="pick" data-v="${k}"${k==sel?' class="on"':''}>${i}${day(k).plans.map(p=>`<small>${esc(p.t||'Plan')}</small>`).join('')}</button>`}
+return `<section class="card"><div class="row">${btn('cm','‹',-1)}<h2 class="grow">${fmt(cm+'-01',{month:'long',year:'numeric'})}</h2>${btn('cm','›',1)}</div><div class="cal">${c}</div></section>
+<section class="card"><h3>Plans for ${fmt(sel,{day:'numeric',month:'long'})}</h3>${day(sel).plans.map((p,i)=>`<div class="row">${inp('day.plans.'+i+'.t',p.t,'Plan')}${btn('delplan','✕',i)}</div>`).join('')}${btn('plan','Add plan')}</section>`}
+function goals(){const g=M().goals,total=g.length?Math.round(g.reduce((a,x)=>a+x.p,0)/g.length):0;
+return `<section class="card"><div class="big">${total}%</div>Total progress</section><div class="grid goals">${g.map((x,i)=>`<section class="card">${inp('main.goals.'+i+'.t',x.t,'Goal')}<h2>${x.p}%</h2><div class="bar"><i style="width:${x.p}%"></i></div>
+<div class="row">${btn('minus','−',i)}${btn('plus','+',i)}${btn('del','Delete','main.goals.'+i)}</div><label class="row">${chk('main.goals.'+i+'.done',x.done,'Achieved')} Achieved (December 2027)</label></section>`).join('')}</div>${btn('add','Add goal','goals')}`}
+function list(key){const [title,f]=LISTS[key],a=M()[key];let sum='';
+if(key=='money'){const t=n=>a.filter(x=>x.type==n).reduce((s,x)=>s+ +x.amount,0);sum=`<p id="sum">Income ₹${t('Income')}, spent ₹${t('Spent')}, left ₹${t('Income')-t('Spent')}</p>`}
+return `<h1>${title}</h1>${sum}${btn('add','Add entry',key)}<div class="${key=='vision'?'grid':''}">${a.map((x,i)=>`<section class="card"><div class="row">${f.map(([n,l,type])=>{const p=`main.${key}.${i}.${n}`;return Array.isArray(type)?`<select data-p="${p}" aria-label="${l}">${type.map(o=>`<option${x[n]==o?' selected':''}>${o}</option>`).join('')}</select>`:type=='area'?area(p,x[n],l):inp(p,x[n],l,type)}).join('')}${btn('del','✕',`main.${key}.${i}`)}</div></section>`).join('')||'<p>Nothing here yet.</p>'}</div>`}
+function year(){let heat='<span></span>'.repeat(new Date(2027,0,1).getDay()),moods='';
+for(let m=0;m<12;m++){moods+=`<div class="month"><b>${new Date(2027,m).toLocaleString('en',{month:'short'})}</b>`;
+for(let i=1;i<=new Date(2027,m+1,0).getDate();i++){const k=ymd(new Date(2027,m,i)),n=doneCount(k),d=day(k),label=fmt(k,{day:'numeric',month:'short'});
+heat+=`<button class="sq ${n?(n==M().habits.length?'all':'some'):''}" data-a="open" data-v="${k}" title="${label}: ${n} habits" aria-label="${label}: ${n} habits"></button>`;
+moods+=`<button class="sq" data-a="open" data-v="${k}" style="${MOODS[d.mood]?'background:'+MOODS[d.mood][2]:''}" title="${label}" aria-label="${label} mood"></button>`}moods+='</div>'}
+return `<section class="card"><h2>2027 habit tracker</h2><div class="heat">${heat}</div><div class="row"><i class="sq all"></i> All habits done <i class="sq some"></i> Some done <i class="sq"></i> None</div></section>
+<section class="card"><h2>Year in mood dots</h2>${moods}<div class="row">${MOODS.map(m=>`<span><i class="sq" style="display:inline-block;background:${m[2]}"></i> ${m[1]}</span>`).join('')}</div><p>Tap any day to fill in or change it.</p></section>`}
+function reset(){const r=M().reset[rm]||{};return `<h1>Monthly reset</h1><div class="row">${inp('rm',rm,'Month','month','')}</div>${[['win','What went well'],['fix','What to improve'],['next','Focus for next month']].map(([k,l])=>`<section class="card"><h3>${l}</h3>${area('reset.'+k,r[k],l)}</section>`).join('')}`}
+function settings(){return `<section class="card"><h2>Settings</h2>${[['name','Name','text'],['word','Word for 2027','text'],['c1','First colour','color'],['c2','Second colour','color']].map(([k,l,t])=>`<label class="row"><span class="grow">${l}</span>${inp('main.'+k,M()[k],l,t,'')}</label>`).join('')}
+${btn('wipe',wipe?'Tap again to erase everything':'Erase all my data')}<p id="note">${note}</p></section><section class="card"><h3>Backup</h3><p>Copy your data to keep it safe or move it to another copy of the planner.</p><textarea id="bk" placeholder="Paste a backup here to restore it" aria-label="Backup"></textarea><div class="row">${btn('backup','Copy backup')}${btn('restore','Restore backup')}</div></section>`}
+let wipe=false;
+const app=document.getElementById('app');
+function render(){const r=document.documentElement.style;r.setProperty('--c1',M().c1);r.setProperty('--c2',M().c2);
+app.innerHTML=`<nav><h2>2027</h2>${PAGES.map((p,i)=>btn('page',p.replace(' ','</span> ').replace(/^/,'<span>'),i,page==i)).join('')}</nav><main>${[today,calendar,()=>list('health'),goals,()=>list('money'),()=>list('content'),()=>list('vision'),year,reset,settings][page]()}</main>`;
+const nv=app.querySelector('nav'),on=nv.querySelector('.on');nv.scrollLeft=on.offsetLeft-nv.clientWidth/2+34}
+let end=0;const left=()=>{const s=end?Math.max(0,Math.ceil((end-Date.now())/1000)):1500;return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+setInterval(()=>{const e=document.getElementById('tm');if(e&&end)e.textContent=left()==='00:00'?'Done, take a break':left()},500);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,m=M();let key;
+if(a=='page'){page=+v;wipe=false}
+if(a=='timer')end=end?0:Date.now()+15e5;
+if(a=='backup'){const t=document.getElementById('bk');t.value=JSON.stringify(S);t.select();navigator.clipboard?.writeText(t.value).catch(()=>{});return}
+if(a=='restore'){try{const x=JSON.parse(document.getElementById('bk').value);if(!x.main.v.habits)throw 0;x.main.v.goals.forEach(g=>g.p=+g.p||0);for(const k in x){S[k]={v:x[k].v};save(k)}note='Backup restored'}catch(e){note='That is not a full backup. Paste all of it and try again.'}}
+if(a=='filter')filter=v;if(a=='edit')edit=!edit;if(a=='tod')tod=+v;if(a=='now')sel=ymd(new Date());
+if(a=='scene'){m.scene=(m.scene+1)%3;key='main'}
+if(a=='pick')sel=v;if(a=='open'){sel=v;page=0}
+if(a=='cm'){const d=date(cm+'-01');d.setMonth(d.getMonth()+ +v);cm=ymd(d).slice(0,7);sel=cm+'-01'}
+if(a=='plan'||a=='delplan'||a=='mood'){const d=day(sel,1);if(a=='plan')d.plans.push({t:''});if(a=='delplan')d.plans.splice(+v,1);if(a=='mood')d.mood=d.mood===+v?null:+v;key='m'+sel.slice(0,7)}
+if(a=='todo'){const t=document.getElementById('new').value.trim();if(t){m.todos.push({t,done:false});key='main'}}
+if(a=='add'){const o=v=='habits'?{id:uid(),icon:'⭐',t:''}:v=='goals'?{id:uid(),t:'',p:0}:{};if(LISTS[v])for(const [n,,t] of LISTS[v][1])o[n]=Array.isArray(t)?t[0]:t=='date'?ymd(new Date()):'';m[v].unshift?(LISTS[v]?m[v].unshift(o):m[v].push(o)):0;key='main'}
+if(a=='del'){const [,l,i]=v.split('.');m[l].splice(+i,1);key='main'}
+if(a=='plus'||a=='minus'){const g=m.goals[v];g.p=Math.max(0,Math.min(100,g.p+(a=='plus'?5:-5)));key='main'}
+if(a=='wipe'){if(!wipe)wipe=true;else{wipe=false;for(const k in S){S[k].v=k=='main'?main():{};save(k)}}}
+if(key)save(key);render()});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='new'){app.querySelector('[data-a=todo]').click();document.getElementById('new').focus()}});
+function write(el){const h=el.dataset.h,p=el.dataset.p,v=el.type=='checkbox'?el.checked:el.value;
+if(h){day(sel,1).h[h]=v;save('m'+sel.slice(0,7));return}
+if(!p)return;if(p=='rm'){if(v)rm=v;return}
+const parts=p.split('.'),root=parts.shift();let o,key='main';
+if(root=='day'){o=day(sel,1);key='m'+sel.slice(0,7)}else if(root=='reset')o=M().reset[rm]??={};else o=M();
+const last=parts.pop();for(const x of parts)o=o[x];o[last]=v;save(key)}
+app.addEventListener('input',e=>{if(!['checkbox','month'].includes(e.target.type))write(e.target)});
+app.addEventListener('change',e=>{const t=e.target;if(['checkbox','month','color'].includes(t.type)||t.tagName=='SELECT'){write(t);render()}});
+app.addEventListener('input',e=>{if(e.target.dataset.p?.endsWith('.amount')){const x=document.createElement('div');x.innerHTML=list('money');document.getElementById('sum').replaceWith(x.querySelector('#sum'))}});
+(async()=>{try{Object.assign(S,JSON.parse(localStorage.getItem('planner27'))||{})}catch(e){}
+try{const load=(async()=>{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return;const c=db.collection('data/users/'+await user.id());return[c,await c.get()]})();
+const got=await Promise.race([load,new Promise(r=>setTimeout(r,8000))]);
+if(got){const [c,snap]=got,seen={};for(const d of snap.docs){const x=d.data();seen[d.id]=x.t;if(!S[d.id]||x.t>=S[d.id].t)S[d.id]={t:x.t,v:JSON.parse(x.json)}}
+col=c;note='Saved and synced';for(const k in S)if(S[k].t>(seen[k]||0))dirty.add(k);flush()}}catch(e){}
+render()})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
